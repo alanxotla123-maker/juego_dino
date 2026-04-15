@@ -1,0 +1,226 @@
+body {
+    margin: 0;
+    padding: 0;
+    background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('img/mundoJurassico.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    height: 100vh;
+    color: #ffffff;
+    font-family: 'Arial Black', sans-serif;
+    overflow: hidden;
+    user-select: none;
+}
+
+/* Interfaz */
+#ui {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    z-index: 100;
+    background: rgba(0, 0, 0, 0.7);
+    padding: 15px;
+    border-radius: 10px;
+    border: 2px solid #f87171;
+}
+
+#mission-title {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    z-index: 1;
+    pointer-events: none;
+}
+
+#mission-title h2 {
+    font-size: 3rem;
+    color: #fca5a5;
+    margin: 0;
+    text-shadow: 0 0 20px rgba(0,0,0,0.8);
+}
+
+/* Dinosaurios */
+#game-container {
+    width: 100vw;
+    height: 100vh;
+    position: relative;
+    cursor: crosshair;
+}
+
+.target {
+    width: 150px;
+    height: 150px;
+    position: absolute;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    z-index: 10;
+    transition: transform 0.2s, opacity 0.3s;
+}
+
+/* Efecto Meteorito del Jugador */
+.player-meteor {
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    background: radial-gradient(circle, #ffcc00, #ff4500);
+    border-radius: 50%;
+    box-shadow: 0 0 20px #ff4500;
+    z-index: 50;
+    pointer-events: none;
+    transition: all 0.2s linear;
+}
+
+.shockwave {
+    position: absolute;
+    border: 5px solid #ff4500;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 40;
+    transform: translate(-50%, -50%);
+    animation: wave 0.4s ease-out forwards;
+}
+
+@keyframes wave {
+    0% { width: 0; height: 0; opacity: 1; }
+    100% { width: 150px; height: 150px; opacity: 0; }
+}
+
+/* Animación de muerte */
+.explode {
+    transform: scale(2) rotate(20deg);
+    filter: brightness(3) saturate(0);
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Temblor de pantalla */
+.shake {
+    animation: shakeAnim 0.2s;
+}
+
+@keyframes shakeAnim {
+    0% { transform: translate(0,0); }
+    25% { transform: translate(5px, 5px); }
+    50% { transform: translate(-5px, -5px); }
+    75% { transform: translate(5px, -5px); }
+    100% { transform: translate(0,0); }
+}
+
+/* Meteoro Gigante Boss */
+.giant-meteor {
+    position: absolute;
+    width: 250px;
+    height: 250px;
+    background: radial-gradient(circle at 35% 35%, #ffcc00, #ff0000, #550000);
+    border-radius: 50%;
+    box-shadow: 0 0 60px #ff0000, inset -20px -20px 40px rgba(0,0,0,0.6);
+    z-index: 200;
+    cursor: pointer;
+    animation: meteorPulse 0.5s infinite alternate;
+    transition: left 5s linear, top 5s linear, transform 0.1s;
+    user-select: none;
+}
+
+@keyframes meteorPulse {
+    0% { transform: scale(1); box-shadow: 0 0 60px #ff0000, inset -20px -20px 40px rgba(0,0,0,0.6); }
+    100% { transform: scale(1.05); box-shadow: 0 0 90px #ff4500, inset -20px -20px 40px rgba(0,0,0,0.6); }
+}
+
+.giant-meteor:active {
+    filter: brightness(1.3);
+}
+
+/* Pantalla de Fin de Juego */
+#game-over {
+    display: none;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(50, 0, 0, 0.95);
+    z-index: 1000;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: white;
+}
+
+#game-over h1 {
+    font-size: 5rem;
+    margin-bottom: 10px;
+    text-shadow: 0 0 20px #ff0000;
+    color: #ff4500;
+}
+
+#game-over p {
+    font-size: 1.5rem;
+    margin-bottom: 30px;
+}
+
+#game-over button {
+    padding: 15px 40px;
+    font-size: 1.5rem;
+    font-family: 'Arial Black', sans-serif;
+    background: #ff4500;
+    color: white;
+    border: 2px solid #ffcc00;
+    border-radius: 10px;
+    cursor: pointer;
+    box-shadow: 0 0 20px #ff4500;
+    transition: transform 0.2s, background 0.2s;
+}
+
+#game-over button:hover {
+    background: #ff0000;
+    transform: scale(1.1);
+}
+
+/* Pantalla de Victoria */
+#win-screen {
+    display: none;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 50, 10, 0.95);
+    z-index: 1000;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: white;
+}
+
+#win-screen h1 {
+    font-size: 5rem;
+    margin-bottom: 10px;
+    text-shadow: 0 0 20px #00ff00;
+    color: #4ade80;
+}
+
+#win-screen p {
+    font-size: 1.5rem;
+    margin-bottom: 30px;
+}
+
+#win-screen button {
+    padding: 15px 40px;
+    font-size: 1.5rem;
+    font-family: 'Arial Black', sans-serif;
+    background: #22c55e;
+    color: white;
+    border: 2px solid #86efac;
+    border-radius: 10px;
+    cursor: pointer;
+    box-shadow: 0 0 20px #22c55e;
+    transition: transform 0.2s, background 0.2s;
+}
+
+#win-screen button:hover {
+    background: #16a34a;
+    transform: scale(1.1);
+}

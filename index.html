@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dino Apocalypse: Salvación</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="ui">
+        <h1>SCORE: <span id="score">0</span></h1>
+    </div>
+
+    <div id="mission-title">
+        <h2>¡EXTERMINA LOS CARNÍVOROS!</h2>
+        <p>Usa tus meteoritos. No toques a los herbívoros.</p>
+    </div>
+    
+    <div id="game-container"></div>
+
+    <div id="game-over">
+        <h1>¡GAME OVER!</h1>
+        <p>El meteoro gigante destruyó la Tierra.</p>
+        <button onclick="location.reload()">Reintentar</button>
+    </div>
+
+    <div id="win-screen">
+        <h1>¡VICTORIA!</h1>
+        <p>¡Has salvado a los dinosaurios!</p>
+        <button onclick="location.reload()">Jugar de nuevo</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
